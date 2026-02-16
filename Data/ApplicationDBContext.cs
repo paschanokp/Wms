@@ -18,17 +18,10 @@ namespace RestfulAPI_WMS.Data
 
             modelBuilder.Entity<Products>().HasQueryFilter(p => p.IsActive);
             modelBuilder.Entity<Customers>().HasQueryFilter(c => c.IsActive);
-            modelBuilder.Entity<StockTransactions>()
-        .HasOne(x => x.Product)
-        .WithMany()
-        .HasForeignKey(x => x.ProductId)
-        .IsRequired(false); 
 
-            modelBuilder.Entity<PurchaseOrders>() 
-                .HasOne(x => x.Product)
-                .WithMany(p => p.PurchaseOrders)
-                .HasForeignKey(x => x.ProductId) 
-                .IsRequired(false);
+            modelBuilder.Entity<StockTransactions>().HasOne(x => x.Product).WithMany().HasForeignKey(x => x.ProductId).IsRequired(false);
+            modelBuilder.Entity<PurchaseOrders>().HasOne(x => x.Product).WithMany(p => p.PurchaseOrders).HasForeignKey(x => x.ProductId).IsRequired(false);
+            modelBuilder.Entity<SaleOrders>().HasOne(x => x.Customer).WithMany(c => c.SaleOrders).HasForeignKey(x => x.CusId).IsRequired(false);
 
             modelBuilder.Entity<SaleOrderDetails>()
                 .HasOne(x => x.Product)
@@ -36,14 +29,23 @@ namespace RestfulAPI_WMS.Data
                 .HasForeignKey(x => x.ProductId)
                 .IsRequired(false);
 
-            modelBuilder.Entity<SaleOrders>()
-                .HasOne(x => x.Customer) 
-                .WithMany()
-                .HasForeignKey(x => x.CusId) 
-                .IsRequired(false);
+            modelBuilder.Entity<SaleOrderDetails>()
+                .HasOne(d => d.SaleOrder)
+                .WithMany(h => h.SaleOrderDetails)
+                .HasForeignKey(d => d.SaleId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<SaleOrders>().Property(p => p.Total).HasPrecision(18, 2);
+            modelBuilder.Entity<SaleOrderDetails>().Property(p => p.Price).HasPrecision(18, 2);
+            modelBuilder.Entity<SaleOrderDetails>().Property(p => p.Total).HasPrecision(18, 2);
 
             foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
             {
+                if (relationship.DeleteBehavior == DeleteBehavior.Cascade)
+                {
+                    continue;
+                }
+
                 relationship.DeleteBehavior = DeleteBehavior.Restrict;
             }
         }

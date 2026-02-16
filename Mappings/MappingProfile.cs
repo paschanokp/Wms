@@ -3,6 +3,8 @@ using RestfulAPI_WMS.Models;
 using RestfulAPI_WMS.Models.DTOs.Customer;
 using RestfulAPI_WMS.Models.DTOs.Product;
 using RestfulAPI_WMS.Models.DTOs.PurchaseOrder;
+using RestfulAPI_WMS.Models.DTOs.SaleOrder;
+using RestfulAPI_WMS.Models.DTOs.SaleOrderDetail;
 using RestfulAPI_WMS.Models.DTOs.StockTransaction;
 
 namespace RestfulAPI_WMS.Mappings
@@ -25,6 +27,7 @@ namespace RestfulAPI_WMS.Mappings
             CreateMap<StockTransactionRequestDto, StockTransactions>();
 
             CreateMap<StockTransactions, StockTransactionResponseDto>()
+                .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product.ProductName))
                 .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product != null? src.Product.ProductName : "N/A"))
                 .ForMember(dest => dest.TransactionType, opt => opt.MapFrom(src =>
                     src.TransactionType == 1 ? "Purchase" :
@@ -53,6 +56,31 @@ namespace RestfulAPI_WMS.Mappings
                 .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src =>
                 src.Status == 0 ? "Pending" :
                 src.Status == 1 ? "Received" : "Cancelled"));
+
+            //SaleOrder Model
+            CreateMap<SaleOrderRequestDto, SaleOrders>()
+                .ForMember(dest => dest.SaleOrderDetails, opt => opt.Ignore());
+            CreateMap<SaleOrders, SaleOrderResponseDto>()
+                .ForMember(dest => dest.CusName, opt => opt.MapFrom(src => src.Customer != null ? src.Customer.CusName : "N/A"))
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Customer != null ? src.Customer.Address : ""))
+                .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Customer != null ? src.Customer.Phone : ""))
+                .ForMember(dest => dest.IsActive, opt => opt.MapFrom(src => src.Customer != null ? src.Customer.IsActive : false))
+                .ForMember(dest => dest.OrderDetails, opt => opt.MapFrom(src => src.SaleOrderDetails))
+                .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src =>
+                src.Status == 0 ? "Normal" : "Cancelled"));
+
+            CreateMap<SaleOrderDetails, SaleOrderDetailResponseDto>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.SaleId, opt => opt.MapFrom(src => src.SaleId))
+                .ForMember(dest => dest.ProductId, opt => opt.MapFrom(src => src.ProductId))
+                .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src =>
+                    src.Product != null ? src.Product.ProductName : "Unknown"))
+                .ForMember(dest => dest.IsActive, opt => opt.MapFrom(src =>
+                    src.Product != null ? src.Product.IsActive : false))
+                .ForMember(dest => dest.Price, opt => opt.MapFrom(src => src.Price))
+                .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Quantity))
+                .ForMember(dest => dest.Total, opt => opt.MapFrom(src => src.Total));
+
 
         }
     }

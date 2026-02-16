@@ -14,7 +14,7 @@ namespace RestfulAPI_WMS.Models
         public int SaleId { get; set; }
 
         [ForeignKey("SaleId")]
-        public virtual required SaleOrders SaleOrder { get; set; }
+        public virtual SaleOrders? SaleOrder { get; set; }
 
         [Column("product_id")]
         [StringLength(100)] 
@@ -23,8 +23,11 @@ namespace RestfulAPI_WMS.Models
         [ForeignKey("ProductId")]
         public virtual Products? Product { get; set; }
 
-        [Column("amount")]
-        public int Amount { get; set; } 
+        [Column("price", TypeName = "decimal(18,2)")]
+        public decimal Price { get; set; }
+
+        [Column("quantity")]
+        public int Quantity { get; set; } 
 
         [Column("total", TypeName = "decimal(18,2)")]
         public decimal Total { get; set; }

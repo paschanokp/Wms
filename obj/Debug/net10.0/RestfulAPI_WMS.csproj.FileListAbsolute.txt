@@ -273,3 +273,4 @@ D:\work\RestfulAPI_WMS\RestfulAPI_WMS\obj\Debug\net10.0\RestfulAPI_WMS.genruntim
 D:\work\RestfulAPI_WMS\RestfulAPI_WMS\obj\Debug\net10.0\ref\RestfulAPI_WMS.dll
 D:\work\RestfulAPI_WMS\RestfulAPI_WMS\bin\Debug\net10.0\AutoMapper.dll
 D:\work\RestfulAPI_WMS\RestfulAPI_WMS\bin\Debug\net10.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
+D:\work\RestfulAPI_WMS\RestfulAPI_WMS\obj\Debug\net10.0\RestfulAPI_WMS.sourcelink.json

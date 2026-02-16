@@ -90,6 +90,27 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "RestfulAPI_WMS.Controllers.CustomerController",
+    "Method": "UpdateStatus",
+    "RelativePath": "api/Customer/{id}/status",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "isActive",
+        "Type": "System.Boolean",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "RestfulAPI_WMS.Controllers.ProductController",
     "Method": "Index",
     "RelativePath": "api/Product",
@@ -286,6 +307,127 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "RestfulAPI_WMS.Controllers.SaleOrderDetailsController",
+    "Method": "GetDetails",
+    "RelativePath": "api/SaleOrderDetails",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "productId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[RestfulAPI_WMS.Models.DTOs.SaleOrderDetail.SaleOrderDetailResponseDto, RestfulAPI_WMS, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "RestfulAPI_WMS.Controllers.SaleOrderDetailsController",
+    "Method": "GetDetailsByOrderId",
+    "RelativePath": "api/SaleOrderDetails/ByOrder/{saleId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "saleId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[RestfulAPI_WMS.Models.DTOs.SaleOrderDetail.SaleOrderDetailResponseDto, RestfulAPI_WMS, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "RestfulAPI_WMS.Controllers.SaleOrdersController",
+    "Method": "Index",
+    "RelativePath": "api/SaleOrders",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RestfulAPI_WMS.Controllers.SaleOrdersController",
+    "Method": "Create",
+    "RelativePath": "api/SaleOrders",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "RestfulAPI_WMS.Models.DTOs.SaleOrder.SaleOrderRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RestfulAPI_WMS.Controllers.SaleOrdersController",
+    "Method": "GetByID",
+    "RelativePath": "api/SaleOrders/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RestfulAPI_WMS.Controllers.SaleOrdersController",
+    "Method": "CancelOrder",
+    "RelativePath": "api/SaleOrders/{id}/cancel",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "RestfulAPI_WMS.Controllers.StockController",
     "Method": "AdjustStock",
     "RelativePath": "api/Stock/adjust",
@@ -299,6 +441,16 @@
         "IsRequired": true
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RestfulAPI_WMS.Controllers.StockController",
+    "Method": "GetAllTransactionsHistory",
+    "RelativePath": "api/Stock/all-transactions-history",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   },
   {

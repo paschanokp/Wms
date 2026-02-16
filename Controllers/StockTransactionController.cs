@@ -28,6 +28,25 @@ namespace RestfulAPI_WMS.Controllers
 
             return Ok(response);
         }
+        [HttpGet("all-transactions-history")]
+        public async Task<IActionResult> GetAllTransactionsHistory()
+        {
+            var transactions = await _db.StockTransactions
+                .AsNoTracking()
+                .IgnoreQueryFilters() 
+                .Include(t => t.Product)
+                .OrderByDescending(t => t.TransactionDate)
+                .ToListAsync();
+
+            if (!transactions.Any())
+            {
+                return Ok(new { message = "ยังไม่มีข้อมูลประวัติความเคลื่อนไหวในระบบ" });
+            }
+
+            var response = _mapper.Map<IEnumerable<StockTransactionResponseDto>>(transactions);
+
+            return Ok(response);
+        }
 
         [HttpPost("adjust")]
         public async Task<IActionResult> AdjustStock([FromBody] StockTransactionRequestDto request)

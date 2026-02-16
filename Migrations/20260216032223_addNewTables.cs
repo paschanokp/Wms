@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace RestfulAPI_WMS.Migrations
 {
     /// <inheritdoc />
-    public partial class addNewTables2 : Migration
+    public partial class addNewTables : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -55,21 +55,15 @@ namespace RestfulAPI_WMS.Migrations
                     sale_id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    total = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    total = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                     cus_id = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    CustomersCusId = table.Column<string>(type: "nvarchar(100)", nullable: true),
+                    status = table.Column<int>(type: "int", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_sale_orders", x => x.sale_id);
-                    table.ForeignKey(
-                        name: "FK_sale_orders_customers_CustomersCusId",
-                        column: x => x.CustomersCusId,
-                        principalTable: "customers",
-                        principalColumn: "cus_id",
-                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_sale_orders_customers_cus_id",
                         column: x => x.cus_id,
@@ -136,8 +130,9 @@ namespace RestfulAPI_WMS.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     sale_id = table.Column<int>(type: "int", nullable: false),
                     product_id = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    amount = table.Column<int>(type: "int", nullable: false),
-                    total = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    price = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    quantity = table.Column<int>(type: "int", nullable: false),
+                    total = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
@@ -155,7 +150,7 @@ namespace RestfulAPI_WMS.Migrations
                         column: x => x.sale_id,
                         principalTable: "sale_orders",
                         principalColumn: "sale_id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
@@ -167,11 +162,6 @@ namespace RestfulAPI_WMS.Migrations
                 name: "IX_sale_orders_cus_id",
                 table: "sale_orders",
                 column: "cus_id");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_sale_orders_CustomersCusId",
-                table: "sale_orders",
-                column: "CustomersCusId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_sale_orders_details_product_id",

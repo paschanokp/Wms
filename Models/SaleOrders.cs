@@ -11,7 +11,7 @@ namespace RestfulAPI_WMS.Models
         public int SaleId { get; set; }
 
         [Column("date")]
-        public DateTime Date { get; set; }
+        public DateTime Date { get; set; } = DateTime.Now;
 
         [Column("total", TypeName = "decimal(18,2)")]
         public decimal Total { get; set; }
@@ -20,11 +20,14 @@ namespace RestfulAPI_WMS.Models
         [StringLength(100)] 
         public required string CusId { get; set; }
 
-        [ForeignKey("CusId")] 
+        [Column("status")]
+        public int Status { get; set; } = 0;
+
+        [ForeignKey(nameof(CusId))]
         public virtual Customers? Customer { get; set; }
 
-        public virtual required ICollection<SaleOrderDetails> SaleOrderDetails { get; set; }
-    
-}
+        public virtual ICollection<SaleOrderDetails> SaleOrderDetails { get; set; } = new List<SaleOrderDetails>();
+
+    }
 
 }

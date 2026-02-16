@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RestfulAPI_WMS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c35611fddaf1bc9beed06a6b224cdc45a6e6849")]
 [assembly: System.Reflection.AssemblyProductAttribute("RestfulAPI_WMS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RestfulAPI_WMS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

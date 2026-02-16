@@ -168,23 +168,29 @@ namespace RestfulAPI_WMS.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Amount")
-                        .HasColumnType("int")
-                        .HasColumnName("amount");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("price");
 
                     b.Property<string>("ProductId")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("product_id");
 
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int")
+                        .HasColumnName("quantity");
+
                     b.Property<int>("SaleId")
                         .HasColumnType("int")
                         .HasColumnName("sale_id");
 
                     b.Property<decimal>("Total")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("total");
 
@@ -217,14 +223,16 @@ namespace RestfulAPI_WMS.Migrations
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("cus_id");
 
-                    b.Property<string>("CustomersCusId")
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2")
                         .HasColumnName("date");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int")
+                        .HasColumnName("status");
+
                     b.Property<decimal>("Total")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("total");
 
@@ -234,8 +242,6 @@ namespace RestfulAPI_WMS.Migrations
                     b.HasKey("SaleId");
 
                     b.HasIndex("CusId");
-
-                    b.HasIndex("CustomersCusId");
 
                     b.ToTable("sale_orders");
                 });
@@ -303,7 +309,7 @@ namespace RestfulAPI_WMS.Migrations
                     b.HasOne("RestfulAPI_WMS.Models.SaleOrders", "SaleOrder")
                         .WithMany("SaleOrderDetails")
                         .HasForeignKey("SaleId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Product");
@@ -314,13 +320,8 @@ namespace RestfulAPI_WMS.Migrations
             modelBuilder.Entity("RestfulAPI_WMS.Models.SaleOrders", b =>
                 {
                     b.HasOne("RestfulAPI_WMS.Models.Customers", "Customer")
-                        .WithMany()
-                        .HasForeignKey("CusId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("RestfulAPI_WMS.Models.Customers", null)
                         .WithMany("SaleOrders")
-                        .HasForeignKey("CustomersCusId")
+                        .HasForeignKey("CusId")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Customer");

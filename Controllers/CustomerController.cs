@@ -104,6 +104,33 @@ namespace RestfulAPI_WMS.Controllers
 
             return Ok(response);
         }
+        [HttpPatch("{id}/status")]
+        public async Task<IActionResult> UpdateStatus(string id, [FromBody] bool isActive)
+        {
+            var customer = await _db.Customers
+                .IgnoreQueryFilters()
+                .FirstOrDefaultAsync(c => c.CusId == id);
+
+            if (customer == null) return NotFound(new { message = $"Customer {id} not found." });
+
+            if (!isActive)
+            {
+                bool hasPendingOrders = await _db.SaleOrders
+                    .AnyAsync(s => s.CusId == id && s.Status == 0); 
+
+                if (hasPendingOrders)
+                {
+                    return BadRequest(new { message = $"Cannot deactivate customer {id} because they have pending orders." });
+                }
+            }
+
+            customer.IsActive = isActive;
+            customer.UpdatedAt = DateTime.Now; 
+
+            await _db.SaveChangesAsync();
+
+            return Ok(new { message = $"Customer {id} status updated to {(isActive ? "Active" : "Inactive")}." });
+        }
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(string id, [FromBody] CustomerRequestDto request)

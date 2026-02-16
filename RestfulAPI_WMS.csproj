@@ -22,9 +22,4 @@
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Models\DTOs\SaleOrderDetail\" />
-    <Folder Include="Models\DTOs\SaleOrder\" />
-  </ItemGroup>
-
 </Project>
